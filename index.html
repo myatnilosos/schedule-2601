@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расписание сессии · Группа 2601</title>
+<style>
+:root{color-scheme:light;--ink:#182838;--muted:#485c6b;--line:#dce5e9;--accent:#224e55;--paper:#fff;--base:#f4f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1024px;margin:auto;padding:42px 24px 56px}
+header{padding:30px 36px;background:#173e45;color:#fff;border-radius:20px}header p{margin:4px 0;color:#e1eff0}h1{font-size:clamp(1.8rem,5vw,3rem);margin:0 0 8px;line-height:1.1;letter-spacing:-.035em}
+.controls{display:grid;gap:16px;margin:26px 0 12px}nav{display:flex;gap:7px;flex-wrap:wrap}button,input,select{font:inherit;color:inherit}button,input,select{border:1px solid #a9b9c0;background:white;border-radius:9px;padding:9px 13px}button{cursor:pointer}button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}:focus-visible{outline:3px solid #477bb4;outline-offset:3px}
+.filters{display:grid;grid-template-columns:2fr 1fr;gap:12px}label{display:grid;gap:5px;font-weight:650}input,select{width:100%;min-width:0;font-weight:400}.meta,.note{color:var(--muted);font-size:.92rem}.meta{min-height:1.5em;margin:12px 0}.note{margin:24px 0 0}
+.day{margin:16px 0 22px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}.day h2{font-size:1.15rem;margin:0;padding:13px 16px;background:#e7efef}.day h2 span{font-size:.9rem;font-weight:500;color:var(--muted);margin-left:9px}.events{margin:0;padding:0;list-style:none}.event{display:grid;grid-template-columns:8.2rem minmax(0,1fr) 8.8rem 6.2rem;gap:10px;align-items:center;padding:10px 16px}.event+.event{border-top:1px solid var(--line)}.event.assessment{background:#fff2d5}.time{font-variant-numeric:tabular-nums;font-weight:680}.teacher{display:block;margin-top:2px;color:var(--muted);font-size:.79rem;line-height:1.35}.kind,.room{font-size:.87rem;color:var(--muted)}.assessment .kind{font-weight:750;color:#63410e}
+@media(max-width:600px){main{padding:16px 12px 34px}header{padding:24px 17px}.filters{grid-template-columns:1fr}.event{grid-template-columns:6.3rem minmax(0,1fr);gap:1px 9px;padding:10px 12px}.time{font-size:.85rem}.kind{grid-row:2;grid-column:1}.room{grid-row:2;grid-column:2}}
+@media print{body{background:white}main{padding:0}.controls,.meta{display:none}header{background:white;color:black;padding:0}header p{color:black}.day{break-inside:avoid}.event{padding:4px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Расписание сессии</h1>
+<p><strong>Группа 2601</strong> · 7–26 декабря 2026 года</p>
+<p>Академия управления · корпус № 1, ул. Московская, 17</p>
+</header>
+<div class="controls">
+<nav aria-label="Неделя сессии">
+<button type="button" data-week="all" aria-pressed="true">Вся сессия</button>
+<button type="button" data-week="0" aria-pressed="false">7–12 декабря</button>
+<button type="button" data-week="1" aria-pressed="false">14–19 декабря</button>
+<button type="button" data-week="2" aria-pressed="false">21–26 декабря</button>
+</nav>
+<div class="filters">
+<label>Поиск по дисциплине<input id="query" type="search" placeholder="Например, информатика или ПИ"></label>
+<label>Вид занятия<select id="type"><option value="all">Все занятия</option><option value="assessment">Экзамены и зачёты</option><option>Экзамен</option><option>Зачёт</option><option>Консультация</option><option>Лекция</option><option>Практика</option><option>Семинар</option><option>Лабораторная</option></select></label>
+</div>
+</div>
+<p class="meta" id="status" role="status"></p>
+<div id="schedule"></div>
+<p class="note">Для экзаменов и зачётов указано время начала. Аудитория по деловому иностранному языку в таблице на фото не указана. В примечании указан кабинет 806а кафедры языковой коммуникации.</p>
+<noscript><p>Для просмотра расписания включите JavaScript.</p></noscript>
+</main>
+<script>
+const days = [{"date": "7 декабря", "weekday": "понедельник", "week": 0, "events": [{"time": "13:25–14:50", "subject": "История белорусской государственности", "code": "ИБГ", "kind": "Семинар", "room": "1111", "teacher": "Самусик А. Ф."}, {"time": "15:00–16:25", "subject": "История белорусской государственности", "code": "ИБГ", "kind": "Семинар", "room": "1111", "teacher": "Самусик А. Ф."}, {"time": "16:35–18:00", "subject": "Информационные ресурсы", "code": "ИР", "kind": "Лекция", "room": "909", "teacher": "Гаева И. В."}, {"time": "18:20–19:45", "subject": "Информационные ресурсы", "code": "ИР", "kind": "Лекция", "room": "909", "teacher": "Гаева И. В."}, {"time": "19:55–21:20", "subject": "Прикладная информатика", "code": "ПИ", "kind": "Лекция", "room": "909", "teacher": "Виноградова И. В."}]}, {"date": "8 декабря", "weekday": "вторник", "week": 0, "events": [{"time": "13:25–14:50", "subject": "Архитектура вычислительных систем", "code": "АВС", "kind": "Лекция", "room": "909", "teacher": "Перепелица А. А."}, {"time": "15:00–16:25", "subject": "Современная политэкономия", "code": "СП", "kind": "Семинар", "room": "1018", "teacher": "Маслак Д. А."}, {"time": "16:35–18:00", "subject": "История белорусской государственности", "code": "ИБГ", "kind": "Семинар", "room": "1014", "teacher": "Самусик А. Ф."}, {"time": "18:20–19:45", "subject": "Экономика организации в условиях цифровой трансформации", "code": "ЭОУЦТ", "kind": "Лекция", "room": "1011", "teacher": "Лапицкая Л. М."}, {"time": "19:55–21:20", "subject": "Экономика организации в условиях цифровой трансформации", "code": "ЭОУЦТ", "kind": "Лекция", "room": "1011", "teacher": "Лапицкая Л. М."}]}, {"date": "9 декабря", "weekday": "среда", "week": 0, "events": [{"time": "13:25–14:50", "subject": "Алгоритмизация и технологии программирования", "code": "АиТП", "kind": "Лекция", "room": "609", "teacher": "Щербович Ж. И."}, {"time": "15:00–16:25", "subject": "Теория вероятностей и математическая статистика", "code": "ТВМС", "kind": "Лекция", "room": "909", "teacher": "Новыш В. В."}, {"time": "16:35–18:00", "subject": "Теория вероятностей и математическая статистика", "code": "ТВМС", "kind": "Лекция", "room": "909", "teacher": "Новыш В. В."}, {"time": "18:20–19:45", "subject": "Основы микро- и макроэкономики", "code": "ОММЭ", "kind": "Семинар", "room": "1114", "teacher": "Шаркова О. Э."}, {"time": "19:55–21:20", "subject": "Основы микро- и макроэкономики", "code": "ОММЭ", "kind": "Семинар", "room": "1114", "teacher": "Шаркова О. Э."}]}, {"date": "10 декабря", "weekday": "четверг", "week": 0, "events": [{"time": "08:30–09:55", "subject": "История белорусской государственности", "code": "ИБГ", "kind": "Консультация", "room": "711", "teacher": "Дук Д. В."}, {"time": "10:05", "subject": "История белорусской государственности", "code": "ИБГ", "kind": "Экзамен", "room": "711", "teacher": "Дук Д. В."}, {"time": "15:00–16:25", "subject": "Деловой иностранный язык", "code": "ДИЯ", "kind": "Практика", "room": "—"}, {"time": "16:35–18:00", "subject": "Деловой иностранный язык", "code": "ДИЯ", "kind": "Практика", "room": "—"}, {"time": "18:20–19:45", "subject": "Web-дизайн и компьютерная графика", "code": "WD", "kind": "Лекция", "room": "909", "teacher": "Иванис П. В."}]}, {"date": "11 декабря", "weekday": "пятница", "week": 0, "events": [{"time": "15:00–16:25", "subject": "Основы микро- и макроэкономики", "code": "ОММЭ", "kind": "Семинар", "room": "909", "teacher": "Шаркова О. Э."}, {"time": "16:35–18:00", "subject": "Информационные ресурсы", "code": "ИР", "kind": "Лабораторная", "room": "505, 506", "teacher": "Гаева И. В., Щербович Ж. И."}, {"time": "18:20–19:45", "subject": "Информационные ресурсы", "code": "ИР", "kind": "Лабораторная", "room": "505, 506", "teacher": "Гаева И. В., Щербович Ж. И."}, {"time": "19:55–21:20", "subject": "Архитектура вычислительных систем", "code": "АВС", "kind": "Лабораторная", "room": "513, 514", "teacher": "Макарова Л. Н., Судник О. А."}]}, {"date": "12 декабря", "weekday": "суббота", "week": 0, "events": [{"time": "10:05–11:30", "subject": "Основы микро- и макроэкономики", "code": "ОММЭ", "kind": "Семинар", "room": "1109", "teacher": "Шаркова О. Э."}, {"time": "11:50–13:15", "subject": "Основы микро- и макроэкономики", "code": "ОММЭ", "kind": "Семинар", "room": "1109", "teacher": "Шаркова О. Э."}, {"time": "13:25–14:50", "subject": "Web-дизайн и компьютерная графика", "code": "WD", "kind": "Лабораторная", "room": "508, 512", "teacher": "Иванис П. В., Виноградова И. В."}, {"time": "15:00–16:25", "subject": "Алгоритмизация и технологии программирования", "code": "АиТП", "kind": "Лабораторная", "room": "505, 506", "teacher": "Щербович Ж. И., Юрча И. А."}]}, {"date": "14 декабря", "weekday": "понедельник", "week": 1, "events": [{"time": "13:25–14:50", "subject": "Бизнес-анализ", "code": "БА", "kind": "Лекция", "room": "1011", "teacher": "Ткачик Т. А."}, {"time": "15:00–16:25", "subject": "Бизнес-анализ", "code": "БА", "kind": "Лекция", "room": "1011", "teacher": "Ткачик Т. А."}, {"time": "16:35–18:00", "subject": "Деловой иностранный язык", "code": "ДИЯ", "kind": "Практика", "room": "—"}, {"time": "18:20–19:45", "subject": "Алгоритмизация и технологии программирования", "code": "АиТП", "kind": "Лабораторная", "room": "505, 506", "teacher": "Щербович Ж. И., Юрча И. А."}, {"time": "19:55–21:20", "subject": "Алгоритмизация и технологии программирования", "code": "АиТП", "kind": "Лабораторная", "room": "505, 506", "teacher": "Щербович Ж. И., Юрча И. А."}]}, {"date": "15 декабря", "weekday": "вторник", "week": 1, "events": [{"time": "10:05–11:30", "subject": "Основы микро- и макроэкономики", "code": "ОММЭ", "kind": "Консультация", "room": "818", "teacher": "Шаркова О. Э."}, {"time": "11:50", "subject": "Основы микро- и макроэкономики", "code": "ОММЭ", "kind": "Экзамен", "room": "818", "teacher": "Шаркова О. Э."}, {"time": "16:35–18:00", "subject": "Современная политэкономия", "code": "СП", "kind": "Семинар", "room": "708", "teacher": "Маслак Д. А."}, {"time": "18:20–19:45", "subject": "Современная политэкономия", "code": "СП", "kind": "Семинар", "room": "708", "teacher": "Маслак Д. А."}, {"time": "19:55–21:20", "subject": "Экономика организации в условиях цифровой трансформации", "code": "ЭОУЦТ", "kind": "Лабораторная", "room": "508, 512", "teacher": "Виноградова И. В., Лапицкая Л. М."}]}, {"date": "16 декабря", "weekday": "среда", "week": 1, "events": [{"time": "08:40", "subject": "Архитектура вычислительных систем", "code": "АВС", "kind": "Зачёт", "room": "514", "teacher": "Перепелица А. А."}, {"time": "13:25–14:50", "subject": "Менеджмент", "code": "МТ", "kind": "Семинар", "room": "712", "teacher": "Сокорова Н. А."}, {"time": "15:00–16:25", "subject": "Менеджмент", "code": "МТ", "kind": "Семинар", "room": "712", "teacher": "Сокорова Н. А."}]}, {"date": "17 декабря", "weekday": "четверг", "week": 1, "events": [{"time": "08:40", "subject": "Менеджмент", "code": "МТ", "kind": "Зачёт", "room": "1213", "teacher": "Брасс А. А."}, {"time": "13:25–14:50", "subject": "Деловой иностранный язык", "code": "ДИЯ", "kind": "Практика", "room": "—"}, {"time": "15:00–16:25", "subject": "Деловой иностранный язык", "code": "ДИЯ", "kind": "Практика", "room": "—"}, {"time": "16:35–18:00", "subject": "Бизнес-анализ", "code": "БА", "kind": "Лекция", "room": "909", "teacher": "Ткачик Т. А."}, {"time": "18:20–19:45", "subject": "Национальная экономика Беларуси", "code": "НЭБ", "kind": "Лекция", "room": "909", "teacher": "Лабейко О. А."}]}, {"date": "18 декабря", "weekday": "пятница", "week": 1, "events": [{"time": "08:30–09:55", "subject": "Современная политэкономия", "code": "СП", "kind": "Консультация", "room": "1109", "teacher": "Золотарева О. А."}, {"time": "10:05", "subject": "Современная политэкономия", "code": "СП", "kind": "Экзамен", "room": "1109", "teacher": "Золотарева О. А."}, {"time": "15:00–16:25", "subject": "Бизнес-анализ", "code": "БА", "kind": "Лабораторная", "room": "508, 512", "teacher": "Макарова Л. Н., Ткачик Т. А."}, {"time": "16:35–18:00", "subject": "Бизнес-анализ", "code": "БА", "kind": "Лабораторная", "room": "508, 512", "teacher": "Макарова Л. Н., Ткачик Т. А."}, {"time": "18:20–19:45", "subject": "Национальная экономика Беларуси", "code": "НЭБ", "kind": "Лекция", "room": "1111", "teacher": "Лабейко О. А."}]}, {"date": "19 декабря", "weekday": "суббота", "week": 1, "events": [{"time": "08:30–09:55", "subject": "Политология", "code": "ПТ", "kind": "Лекция", "room": "1111", "teacher": "Еськович К. Р."}, {"time": "10:05–11:30", "subject": "Политология", "code": "ПТ", "kind": "Лекция", "room": "1111", "teacher": "Еськович К. Р."}, {"time": "11:50–13:15", "subject": "Технологии управления документами", "code": "ТУД", "kind": "Лекция", "room": "1111", "teacher": "Рысевец М. С."}, {"time": "13:25–14:50", "subject": "Технологии управления документами", "code": "ТУД", "kind": "Лекция", "room": "1111", "teacher": "Рысевец М. С."}]}, {"date": "21 декабря", "weekday": "понедельник", "week": 2, "events": [{"time": "08:40", "subject": "Деловой иностранный язык", "code": "ДИЯ", "kind": "Зачёт", "room": "—"}, {"time": "13:25–14:50", "subject": "Теория вероятностей и математическая статистика", "code": "ТВМС", "kind": "Практика", "room": "712", "teacher": "Судник О. А."}, {"time": "15:00–16:25", "subject": "Теория вероятностей и математическая статистика", "code": "ТВМС", "kind": "Практика", "room": "712", "teacher": "Судник О. А."}, {"time": "16:35–18:00", "subject": "Психология управления", "code": "ПУ", "kind": "Лекция", "room": "1111", "teacher": "Рифрицкая И. И."}, {"time": "18:20–19:45", "subject": "Национальная экономика Беларуси", "code": "НЭБ", "kind": "Лекция", "room": "1111", "teacher": "Лабейко О. А."}]}, {"date": "22 декабря", "weekday": "вторник", "week": 2, "events": [{"time": "08:40", "subject": "Алгоритмизация и технологии программирования", "code": "АиТП", "kind": "Зачёт", "room": "612", "teacher": "Щербович Ж. И."}, {"time": "13:25–14:50", "subject": "Прикладная информатика", "code": "ПИ", "kind": "Лабораторная", "room": "508, 512", "teacher": "Виноградова И. В., Куляшова Т. И."}, {"time": "15:00–16:25", "subject": "Прикладная информатика", "code": "ПИ", "kind": "Лабораторная", "room": "508, 512", "teacher": "Виноградова И. В., Куляшова Т. И."}, {"time": "16:35–18:00", "subject": "Национальная экономика Беларуси", "code": "НЭБ", "kind": "Семинар", "room": "1111", "teacher": "Лабейко О. А."}]}, {"date": "23 декабря", "weekday": "среда", "week": 2, "events": [{"time": "08:30–09:55", "subject": "Прикладная информатика", "code": "ПИ", "kind": "Консультация", "room": "508", "teacher": "Виноградова И. В."}, {"time": "10:05", "subject": "Прикладная информатика", "code": "ПИ", "kind": "Экзамен", "room": "508", "teacher": "Виноградова И. В."}, {"time": "15:00–16:25", "subject": "Технологии управления документами", "code": "ТУД", "kind": "Лабораторная", "room": "513, 514", "teacher": "Рысевец М. С., Судник О. А."}, {"time": "16:35–18:00", "subject": "Экономика организации в условиях цифровой трансформации", "code": "ЭОУЦТ", "kind": "Лабораторная", "room": "508, 512", "teacher": "Виноградова И. В., Лапицкая Л. М."}, {"time": "18:20–19:45", "subject": "Экономика организации в условиях цифровой трансформации", "code": "ЭОУЦТ", "kind": "Лабораторная", "room": "508, 512", "teacher": "Виноградова И. В., Лапицкая Л. М."}]}, {"date": "24 декабря", "weekday": "четверг", "week": 2, "events": [{"time": "13:25–14:50", "subject": "Психология управления", "code": "ПУ", "kind": "Лекция", "room": "1111", "teacher": "Рифрицкая И. И."}, {"time": "15:00–16:25", "subject": "Психология управления", "code": "ПУ", "kind": "Лекция", "room": "1111", "teacher": "Рифрицкая И. И."}]}];
+const schedule = document.querySelector('#schedule');
+const status = document.querySelector('#status');
+const query = document.querySelector('#query');
+const type = document.querySelector('#type');
+const buttons = [...document.querySelectorAll('[data-week]')];
+let week = 'all';
+
+function node(tag, text, className) {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+function normalized(value) {
+  return value.trim().toLocaleLowerCase('ru').replaceAll('ё', 'е');
+}
+
+function isAssessment(event) {
+  return event.kind === 'Экзамен' || event.kind === 'Зачёт';
+}
+
+function render() {
+  const fragment = document.createDocumentFragment();
+  const search = normalized(query.value);
+  let count = 0;
+  for (const day of days) {
+    if (week !== 'all' && String(day.week) !== week) continue;
+    const matches = day.events.filter(event => {
+      const matchesSearch = normalized(event.subject + ' ' + event.code).includes(search);
+      const matchesType = type.value === 'all' || event.kind === type.value ||
+        (type.value === 'assessment' && isAssessment(event));
+      return matchesSearch && matchesType;
+    });
+    if (!matches.length) continue;
+    count += matches.length;
+    const section = node('section', '', 'day');
+    const heading = node('h2', day.date);
+    heading.append(node('span', day.weekday));
+    const events = node('ul', '', 'events');
+    for (const event of matches) {
+      const row = node('li', '', isAssessment(event) ? 'event assessment' : 'event');
+      const subject = node('span', event.subject, 'subject');
+      subject.append(node(
+        'small', event.teacher || 'Преподаватель не указан', 'teacher'
+      ));
+      row.append(
+        node('span', event.time, 'time'),
+        subject,
+        node('span', event.kind, 'kind'),
+        node('span', event.room === '—' ? 'Ауд. —' : 'Ауд. ' + event.room, 'room')
+      );
+      events.append(row);
+    }
+    section.append(heading, events);
+    fragment.append(section);
+  }
+  if ((week === 'all' || week === '2') && !search && type.value === 'all') {
+    fragment.append(node('p', '25 и 26 декабря в расписании занятий нет.', 'note'));
+  }
+  schedule.replaceChildren(fragment);
+  status.textContent = count ? 'Занятий по выбранным условиям — ' + count :
+    'Занятий по выбранным условиям нет. Измени поиск, вид занятия или неделю.';
+}
+
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    week = button.dataset.week;
+    for (const option of buttons) {
+      option.setAttribute('aria-pressed', String(option === button));
+    }
+    render();
+  });
+}
+query.addEventListener('input', render);
+type.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
